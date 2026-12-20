@@ -20,11 +20,11 @@
 <meta name="twitter:description" content="射出装置を組み立て、物理シミュレーションの1発で記録に挑む iPhone の試射ゲーム。SPEED・DISTANCE・IMPACT の3競技。App Store で近日予約開始。">
 <meta name="twitter:image" content="https://rustyworks.jp/assets/og/vector-launch-og.jpg">
 <link rel="icon" href="assets/icons/vector-launch.png">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   /* 地は白（サイト共通のライトテーマ）。ゲームの黄緑は白地では読めないので、
      文字とボタンには濃い緑、帯の飾りにだけ黄緑を使う。暗いのは画面の枠だけ */
   :root {
+    --sans: "Helvetica Neue", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", "Noto Sans JP", Arial, sans-serif;
     --bg: #ffffff;
     --panel: #f7f7f8;
     --panel-2: #f0f0f2;
@@ -43,7 +43,7 @@
   body {
     background: var(--bg);
     color: var(--ink);
-    font-family: 'Zen Kaku Gothic New', system-ui, sans-serif;
+    font-family: var(--sans);
     line-height: 1.8;
     text-rendering: optimizeLegibility;
   }
@@ -56,17 +56,21 @@
   /* ヘッダー */
   .nav { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
   .nav-in { height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-  .nav-left { display: flex; align-items: center; gap: 18px; font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; letter-spacing: .04em; }
+  .nav-left { display: flex; align-items: center; gap: 18px; font-family: var(--sans); font-size: 13px; }
   .nav-left .home { color: var(--muted); }
-  .nav-left .mark { color: var(--ink); font-weight: 500; letter-spacing: .12em; }
-  .nav-links { display: flex; gap: 28px; font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; }
+  .nav-left .mark { font-size: 13px; }
+
+  /* ゲームのロゴと同じ形（太い斜体、/// と LAUNCH が黄緑、暗い地） */
+  .logo { display: inline-flex; align-items: baseline; gap: .32em; background: var(--frame); color: #fff; border-radius: 6px; padding: .28em .7em .3em; font-style: italic; font-weight: 800; letter-spacing: .01em; line-height: 1; white-space: nowrap; }
+  .logo .bars, .logo .hi { color: var(--lime); }
+  .nav-links { display: flex; gap: 28px; font-family: var(--sans); font-size: 13.5px; }
   .nav-links a { color: var(--muted); }
   .nav-right { display: flex; align-items: center; gap: 14px; }
-  .lang { display: flex; align-items: center; gap: 2px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; }
+  .lang { display: flex; align-items: center; gap: 2px; font-family: var(--sans); font-size: 12px; }
   .lang button { font: inherit; background: none; border: 0; cursor: pointer; color: var(--faint); padding: 4px 6px; border-radius: 4px; }
   .lang button[aria-pressed="true"] { color: var(--ink); }
   .lang .sep { color: #c9ccd1; }
-  .btn { display: inline-block; font-family: 'IBM Plex Mono', monospace; letter-spacing: .03em; color: #fff; background: var(--accent); border: 1px solid var(--accent); border-radius: 6px; transition: background .18s ease; }
+  .btn { display: inline-block; font-family: var(--sans); font-weight: 700; color: #fff; background: var(--accent); border: 1px solid var(--accent); border-radius: 6px; transition: background .18s ease; }
   .btn:hover { color: #fff; background: var(--accent-hover); }
   .btn-ghost { color: var(--accent); background: #fff; }
   .btn-ghost:hover { color: #fff; background: var(--accent); }
@@ -74,9 +78,9 @@
   .btn-lg { font-size: 14px; padding: 15px 26px; }
 
   /* 見出し */
-  .kicker { font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; letter-spacing: .16em; color: var(--accent); margin-bottom: 26px; }
+  .kicker { font-family: var(--sans); font-size: 13px; font-weight: 700; letter-spacing: .06em; color: var(--accent); margin-bottom: 26px; }
   .kicker::before { content: "///"; color: var(--lime); background: var(--frame); padding: 1px 6px; margin-right: 10px; border-radius: 3px; letter-spacing: -.02em; font-weight: 700; }
-  h1, h2, h3 { font-family: 'Space Grotesk', 'Zen Kaku Gothic New', sans-serif; font-weight: 500; }
+  h1, h2, h3 { font-family: var(--sans); font-weight: 700; }
   h1 { font-size: min(6.2vw, 68px); line-height: 1.18; letter-spacing: -.01em; }
   h1 span { display: block; }
   h2 { font-size: min(5vw, 40px); line-height: 1.3; margin-bottom: 28px; }
@@ -88,10 +92,10 @@
   .hero { padding: 110px 0 72px; animation: rise .7s ease both; }
   @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
   .chips { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 10px; }
-  .chips span { font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; color: var(--ink); border: 1px solid #d4d6da; padding: 7px 14px; border-radius: 6px; }
+  .chips span { font-family: var(--sans); font-size: 13px; font-weight: 600; color: var(--ink); border: 1px solid #d4d6da; padding: 7px 14px; border-radius: 6px; }
   .cta-row { margin-top: 42px; display: flex; flex-wrap: wrap; gap: 14px 18px; align-items: center; }
-  .cta-note { font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: var(--muted); }
-  .soon { display: inline-block; font-family: 'IBM Plex Mono', monospace; font-size: 14px; padding: 15px 22px; border-radius: 6px; background: var(--frame); color: var(--lime); letter-spacing: .03em; }
+  .cta-note { font-family: var(--sans); font-size: 13.5px; color: var(--muted); }
+  .soon { display: inline-block; font-family: var(--sans); font-size: 14px; font-weight: 700; padding: 15px 22px; border-radius: 6px; background: var(--frame); color: var(--lime); }
   .hero-art { margin-top: 64px; border-radius: 12px; overflow: hidden; background: var(--frame); box-shadow: 0 24px 60px -30px rgba(17,18,20,.55); }
   .hero-art img { width: 100%; height: auto; }
 
@@ -99,15 +103,15 @@
   .body-text { color: var(--ink-2); line-height: 1.95; max-width: 62ch; }
   .cards { margin-top: 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
   .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 28px; }
-  .card .num { font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .14em; color: var(--accent); margin-bottom: 10px; }
+  .card .num { font-family: var(--sans); font-size: 12.5px; font-weight: 700; letter-spacing: .08em; color: var(--accent); margin-bottom: 10px; }
   .card h3 { font-size: 22px; line-height: 1.45; margin-bottom: 12px; }
   .card p { color: var(--muted); line-height: 1.9; }
 
   /* 競技 */
   .events { margin-top: 48px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
   .event { border: 1px solid var(--line); border-top: 4px solid var(--frame); border-radius: 10px; padding: 26px; }
-  .event .name { font-family: 'Space Grotesk', sans-serif; font-style: italic; font-weight: 700; font-size: 24px; letter-spacing: .02em; }
-  .event .what { font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; color: var(--accent); margin: 4px 0 12px; }
+  .event .name { font-family: var(--sans); font-style: italic; font-weight: 800; font-size: 25px; }
+  .event .what { font-family: var(--sans); font-size: 13.5px; font-weight: 700; color: var(--accent); margin: 4px 0 12px; }
   .event p { color: var(--muted); line-height: 1.85; font-size: 15px; }
   .official { margin-top: 28px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 24px 28px; color: var(--ink-2); line-height: 1.9; }
 
@@ -116,7 +120,7 @@
   .shots figure:first-child { grid-column: 1 / -1; }
   .shots img { width: 100%; height: auto; border-radius: 10px; background: var(--frame); border: 1px solid #d4d6da; }
   .shots figcaption { margin-top: 14px; }
-  .shots .num { font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .14em; color: var(--accent); margin-bottom: 4px; }
+  .shots .num { font-family: var(--sans); font-size: 12.5px; font-weight: 700; letter-spacing: .08em; color: var(--accent); margin-bottom: 4px; }
   .shots h3 { font-size: 19px; line-height: 1.5; margin-bottom: 4px; }
   .shots p { color: var(--muted); line-height: 1.85; font-size: 15px; }
 
@@ -127,7 +131,7 @@
   .store li:last-child { border-bottom: 1px solid var(--line); }
   .store li::before { content: ""; position: absolute; left: 2px; top: 23px; width: 7px; height: 7px; border-radius: 1px; background: var(--accent); }
   .store-box { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 30px; }
-  .store-box .label { font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; color: var(--accent); }
+  .store-box .label { font-family: var(--sans); font-size: 13px; font-weight: 700; color: var(--accent); }
   .store-box .price { font-size: 30px; font-weight: 700; margin: 6px 0 4px; }
   .store-box .sub { color: var(--muted); font-size: 14.5px; margin-bottom: 24px; }
   .store-box .soon, .store-box .btn { width: 100%; text-align: center; }
@@ -136,12 +140,12 @@
 
   /* 締め */
   .closing { text-align: center; }
-  .closing h2 { margin-bottom: 16px; }
+  .closing h2 { margin-bottom: 18px; font-size: min(6vw, 44px); }
   .closing .cta-note { margin-bottom: 30px; }
   .closing .btn + .btn { margin-left: 10px; }
 
   .site-foot { border-top: 1px solid var(--line); padding: 40px 0; }
-  .site-foot .wrap { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; color: var(--muted); }
+  .site-foot .wrap { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; font-family: var(--sans); font-size: 13px; color: var(--muted); }
   .site-foot a { color: var(--muted); }
 
   @media (max-width: 860px) {
@@ -165,7 +169,7 @@
     <div class="wrap nav-in">
       <div class="nav-left">
         <a class="home" href="index.html">&larr; RustyWorks</a>
-        <span class="mark">VECTOR LAUNCH</span>
+        <span class="mark logo" aria-label="Vector Launch"><span class="bars">///</span><span>VECTOR</span><span class="hi">LAUNCH</span></span>
       </div>
       <div class="nav-links">
         <a href="#how" data-ja="遊び方" data-en="How it plays">遊び方</a>
@@ -356,7 +360,7 @@
     <section class="section">
       <div class="wrap">
         <div class="rule closing">
-          <h2>VECTOR LAUNCH</h2>
+          <h2><span class="logo" aria-label="Vector Launch"><span class="bars">///</span><span>VECTOR</span><span class="hi">LAUNCH</span></span></h2>
           <p class="cta-note" data-ja="物理試射ゲーム · iPhone · 基本無料（広告あり）· App Store で近日予約開始" data-en="Physics test-launch game · iPhone · Free with ads · Pre-orders on the App Store soon">物理試射ゲーム · iPhone · 基本無料（広告あり）· App Store で近日予約開始</p>
           <a class="btn btn-lg" href="vector-launch_manual.html" data-ja="取扱説明書" data-en="Manual">取扱説明書</a>
           <a class="btn btn-lg btn-ghost" href="vector-launch_privacy.html" data-ja="プライバシーポリシー" data-en="Privacy Policy">プライバシーポリシー</a>

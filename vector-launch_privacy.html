@@ -7,16 +7,15 @@
 <link rel="canonical" href="https://rustyworks.jp/vector-launch_privacy.html">
 <meta name="description" content="Vector Launch のプライバシーポリシー。端末内のセーブ、Game Center への公式記録の送信、Google AdMob の広告、記録の削除について。">
 <link rel="icon" href="assets/icons/vector-launch.png">
-<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root { --bg:#ffffff; --panel:#f7f7f8; --line:#e4e4e7; --ink:#111214; --ink-2:#2f3237; --muted:#5f6368; --faint:#8a8d93; --accent:#3f6212; --accent-hover:#2f4a0d; --lime:#c4f03a; --frame:#0d1117; }
+  :root { --sans: "Helvetica Neue", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", "Noto Sans JP", Arial, sans-serif; --bg:#ffffff; --panel:#f7f7f8; --line:#e4e4e7; --ink:#111214; --ink-2:#2f3237; --muted:#5f6368; --faint:#8a8d93; --accent:#3f6212; --accent-hover:#2f4a0d; --lime:#c4f03a; --frame:#0d1117; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { background: var(--bg); color: var(--ink); font-family: 'Zen Kaku Gothic New', system-ui, sans-serif; line-height: 1.9; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: 1.9; }
   a { color: var(--accent); }
   a:hover { color: var(--accent-hover); }
   .wrap { max-width: 860px; margin: 0 auto; padding: 0 28px; }
   .nav { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-  .nav-in { height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 16px; font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; }
+  .nav-in { height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 16px; font-family: var(--sans); font-size: 13.5px; }
   .nav-in a { text-decoration: none; color: var(--muted); }
   .nav-links { display: flex; gap: 20px; }
   .lang { display: flex; align-items: center; gap: 2px; }
@@ -24,11 +23,11 @@
   .lang button[aria-pressed="true"] { color: var(--ink); }
   .lang .sep { color: #c9ccd1; }
   header.intro { padding: 72px 0 36px; border-bottom: 1px solid var(--line); }
-  .eyebrow { font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; letter-spacing: .14em; color: var(--accent); }
+  .eyebrow { font-family: var(--sans); font-size: 13px; font-weight: 800; font-style: italic; letter-spacing: .02em; color: var(--accent); }
   .eyebrow::before { content: "///"; color: var(--lime); background: var(--frame); padding: 1px 6px; margin-right: 10px; border-radius: 3px; font-weight: 700; }
   h1 { font-size: 34px; font-weight: 700; margin: 14px 0 12px; line-height: 1.35; }
   .lead { color: var(--muted); }
-  .updated { margin-top: 14px; font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; color: var(--faint); }
+  .updated { margin-top: 14px; font-family: var(--sans); font-size: 12.5px; color: var(--faint); }
   main section { padding: 34px 0; border-bottom: 1px solid var(--line); }
   h2 { font-size: 20px; font-weight: 700; margin-bottom: 12px; }
   p { color: var(--ink-2); }
@@ -36,7 +35,7 @@
   ul { padding-left: 1.3em; color: var(--ink-2); }
   li + li { margin-top: 6px; }
   .summary { margin-top: 28px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 20px 24px; }
-  .site-foot { padding: 34px 0; font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; color: var(--muted); }
+  .site-foot { padding: 34px 0; font-family: var(--sans); font-size: 13px; color: var(--muted); }
   .site-foot .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
   .site-foot a { color: var(--muted); text-decoration: none; }
   @media (max-width: 600px) { .nav-links { display: none; } h1 { font-size: 28px; } }
