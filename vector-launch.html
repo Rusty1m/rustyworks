@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vector Launch — 組んで、調整して、1発で記録に挑む｜iPhone の物理試射ゲーム</title>
+<link rel="canonical" href="https://rustyworks.jp/vector-launch.html">
+<meta name="description" content="射出装置・球・レールを組み合わせ、出力と角度を決めて1発を撃つ、横画面の3D試射ゲーム。球の加速と軌道は物理シミュレーションで計算します。SPEED・DISTANCE・IMPACT の3競技と Game Center ランキング。iPhone 向け・基本無料。App Store で近日予約開始。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RustyWorks">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:url" content="https://rustyworks.jp/vector-launch.html">
+<meta property="og:title" content="Vector Launch — 組んで、調整して、1発で記録に挑む">
+<meta property="og:description" content="射出装置を組み立て、物理シミュレーションの1発で記録に挑む iPhone の試射ゲーム。SPEED・DISTANCE・IMPACT の3競技。App Store で近日予約開始。">
+<meta property="og:image" content="https://rustyworks.jp/assets/og/vector-launch-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Vector Launch — 組んで、調整して、1発で記録に挑む">
+<meta name="twitter:description" content="射出装置を組み立て、物理シミュレーションの1発で記録に挑む iPhone の試射ゲーム。SPEED・DISTANCE・IMPACT の3競技。App Store で近日予約開始。">
+<meta name="twitter:image" content="https://rustyworks.jp/assets/og/vector-launch-og.jpg">
+<link rel="icon" href="assets/icons/vector-launch.png">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* 地は白（サイト共通のライトテーマ）。ゲームの黄緑は白地では読めないので、
+     文字とボタンには濃い緑、帯の飾りにだけ黄緑を使う。暗いのは画面の枠だけ */
+  :root {
+    --bg: #ffffff;
+    --panel: #f7f7f8;
+    --panel-2: #f0f0f2;
+    --line: #e4e4e7;
+    --ink: #111214;
+    --ink-2: #2f3237;
+    --muted: #5f6368;
+    --faint: #8a8d93;
+    --accent: #3f6212;
+    --accent-hover: #2f4a0d;
+    --lime: #c4f03a;
+    --frame: #0d1117;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Zen Kaku Gothic New', system-ui, sans-serif;
+    line-height: 1.8;
+    text-rendering: optimizeLegibility;
+  }
+  a { color: var(--accent); text-decoration: none; transition: color .18s ease; }
+  a:hover { color: var(--accent-hover); }
+  ::selection { background: rgba(196,240,58,.45); }
+  img { display: block; max-width: 100%; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 40px; }
+
+  /* ヘッダー */
+  .nav { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+  .nav-in { height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+  .nav-left { display: flex; align-items: center; gap: 18px; font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; letter-spacing: .04em; }
+  .nav-left .home { color: var(--muted); }
+  .nav-left .mark { color: var(--ink); font-weight: 500; letter-spacing: .12em; }
+  .nav-links { display: flex; gap: 28px; font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; }
+  .nav-links a { color: var(--muted); }
+  .nav-right { display: flex; align-items: center; gap: 14px; }
+  .lang { display: flex; align-items: center; gap: 2px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; }
+  .lang button { font: inherit; background: none; border: 0; cursor: pointer; color: var(--faint); padding: 4px 6px; border-radius: 4px; }
+  .lang button[aria-pressed="true"] { color: var(--ink); }
+  .lang .sep { color: #c9ccd1; }
+  .btn { display: inline-block; font-family: 'IBM Plex Mono', monospace; letter-spacing: .03em; color: #fff; background: var(--accent); border: 1px solid var(--accent); border-radius: 6px; transition: background .18s ease; }
+  .btn:hover { color: #fff; background: var(--accent-hover); }
+  .btn-ghost { color: var(--accent); background: #fff; }
+  .btn-ghost:hover { color: #fff; background: var(--accent); }
+  .btn-sm { font-size: 12.5px; padding: 8px 14px; }
+  .btn-lg { font-size: 14px; padding: 15px 26px; }
+
+  /* 見出し */
+  .kicker { font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; letter-spacing: .16em; color: var(--accent); margin-bottom: 26px; }
+  .kicker::before { content: "///"; color: var(--lime); background: var(--frame); padding: 1px 6px; margin-right: 10px; border-radius: 3px; letter-spacing: -.02em; font-weight: 700; }
+  h1, h2, h3 { font-family: 'Space Grotesk', 'Zen Kaku Gothic New', sans-serif; font-weight: 500; }
+  h1 { font-size: min(6.2vw, 68px); line-height: 1.18; letter-spacing: -.01em; }
+  h1 span { display: block; }
+  h2 { font-size: min(5vw, 40px); line-height: 1.3; margin-bottom: 28px; }
+  .lead { margin-top: 32px; font-size: 19px; line-height: 1.95; color: var(--muted); max-width: 58ch; }
+  .section { padding: 0 0 110px; }
+  .section > .wrap > .rule { border-top: 1px solid var(--line); padding-top: 76px; }
+
+  /* ヒーロー */
+  .hero { padding: 110px 0 72px; animation: rise .7s ease both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  .chips { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .chips span { font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; color: var(--ink); border: 1px solid #d4d6da; padding: 7px 14px; border-radius: 6px; }
+  .cta-row { margin-top: 42px; display: flex; flex-wrap: wrap; gap: 14px 18px; align-items: center; }
+  .cta-note { font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: var(--muted); }
+  .soon { display: inline-block; font-family: 'IBM Plex Mono', monospace; font-size: 14px; padding: 15px 22px; border-radius: 6px; background: var(--frame); color: var(--lime); letter-spacing: .03em; }
+  .hero-art { margin-top: 64px; border-radius: 12px; overflow: hidden; background: var(--frame); box-shadow: 0 24px 60px -30px rgba(17,18,20,.55); }
+  .hero-art img { width: 100%; height: auto; }
+
+  /* 遊び方 */
+  .body-text { color: var(--ink-2); line-height: 1.95; max-width: 62ch; }
+  .cards { margin-top: 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 28px; }
+  .card .num { font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .14em; color: var(--accent); margin-bottom: 10px; }
+  .card h3 { font-size: 22px; line-height: 1.45; margin-bottom: 12px; }
+  .card p { color: var(--muted); line-height: 1.9; }
+
+  /* 競技 */
+  .events { margin-top: 48px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .event { border: 1px solid var(--line); border-top: 4px solid var(--frame); border-radius: 10px; padding: 26px; }
+  .event .name { font-family: 'Space Grotesk', sans-serif; font-style: italic; font-weight: 700; font-size: 24px; letter-spacing: .02em; }
+  .event .what { font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; color: var(--accent); margin: 4px 0 12px; }
+  .event p { color: var(--muted); line-height: 1.85; font-size: 15px; }
+  .official { margin-top: 28px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 24px 28px; color: var(--ink-2); line-height: 1.9; }
+
+  /* 画面 */
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 28px; }
+  .shots figure:first-child { grid-column: 1 / -1; }
+  .shots img { width: 100%; height: auto; border-radius: 10px; background: var(--frame); border: 1px solid #d4d6da; }
+  .shots figcaption { margin-top: 14px; }
+  .shots .num { font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .14em; color: var(--accent); margin-bottom: 4px; }
+  .shots h3 { font-size: 19px; line-height: 1.5; margin-bottom: 4px; }
+  .shots p { color: var(--muted); line-height: 1.85; font-size: 15px; }
+
+  /* 配信 */
+  .store { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: start; }
+  .store ul { list-style: none; }
+  .store li { position: relative; padding: 12px 0 12px 22px; border-top: 1px solid var(--line); color: var(--ink-2); line-height: 1.8; }
+  .store li:last-child { border-bottom: 1px solid var(--line); }
+  .store li::before { content: ""; position: absolute; left: 2px; top: 23px; width: 7px; height: 7px; border-radius: 1px; background: var(--accent); }
+  .store-box { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 30px; }
+  .store-box .label { font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; color: var(--accent); }
+  .store-box .price { font-size: 30px; font-weight: 700; margin: 6px 0 4px; }
+  .store-box .sub { color: var(--muted); font-size: 14.5px; margin-bottom: 24px; }
+  .store-box .soon, .store-box .btn { width: 100%; text-align: center; }
+  .store-box .btn { margin-top: 10px; }
+  .store-box .fine { margin-top: 16px; font-size: 13.5px; color: var(--muted); line-height: 1.8; }
+
+  /* 締め */
+  .closing { text-align: center; }
+  .closing h2 { margin-bottom: 16px; }
+  .closing .cta-note { margin-bottom: 30px; }
+  .closing .btn + .btn { margin-left: 10px; }
+
+  .site-foot { border-top: 1px solid var(--line); padding: 40px 0; }
+  .site-foot .wrap { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; color: var(--muted); }
+  .site-foot a { color: var(--muted); }
+
+  @media (max-width: 860px) {
+    .nav-links { display: none; }
+    .cards, .shots, .store, .events { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .wrap { padding: 0 20px; }
+    .nav-left .mark { display: none; }
+    .hero { padding-top: 72px; }
+    .lead { font-size: 17px; }
+    .btn-lg, .soon { width: 100%; text-align: center; }
+    .closing .btn + .btn { margin: 10px 0 0; }
+    .section { padding-bottom: 80px; }
+    .section > .wrap > .rule { padding-top: 56px; }
+  }
+</style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="wrap nav-in">
+      <div class="nav-left">
+        <a class="home" href="index.html">&larr; RustyWorks</a>
+        <span class="mark">VECTOR LAUNCH</span>
+      </div>
+      <div class="nav-links">
+        <a href="#how" data-ja="遊び方" data-en="How it plays">遊び方</a>
+        <a href="#events" data-ja="競技" data-en="Events">競技</a>
+        <a href="#screens" data-ja="画面" data-en="Screens">画面</a>
+        <a href="#store" data-ja="配信" data-en="Availability">配信</a>
+      </div>
+      <div class="nav-right">
+        <div class="lang" role="group" aria-label="Language">
+          <button type="button" data-lang="ja" aria-pressed="true">JA</button>
+          <span class="sep">/</span>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <a class="btn btn-sm" href="vector-launch_manual.html" data-ja="取扱説明書" data-en="Manual">取扱説明書</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap">
+        <div class="kicker" data-ja="物理試射ゲーム · iPhone" data-en="PHYSICS TEST-LAUNCH GAME · iPhone">物理試射ゲーム · iPhone</div>
+        <h1>
+          <span data-ja="組んで、調整して、" data-en="Build it. Tune it.">組んで、調整して、</span>
+          <span data-ja="1発で記録に挑む。" data-en="One shot at the record.">1発で記録に挑む。</span>
+        </h1>
+        <p class="lead" data-ja="射出装置・球・レールを組み合わせ、出力と角度を決めて撃つ、横画面の3D試射ゲームです。球の加速と軌道は物理シミュレーションで計算します。結果を読んで次の1発を考えるほど、記録は伸びていきます。" data-en="Combine a launcher, a ball and a rail, set the power and the angle, and fire. A landscape 3D test-launch game where the ball’s acceleration and flight come from a physics simulation. The more you read each result and plan the next shot, the further your records go.">射出装置・球・レールを組み合わせ、出力と角度を決めて撃つ、横画面の3D試射ゲームです。球の加速と軌道は物理シミュレーションで計算します。結果を読んで次の1発を考えるほど、記録は伸びていきます。</p>
+        <div class="chips">
+          <span data-ja="物理シミュレーション" data-en="Physics simulation">物理シミュレーション</span>
+          <span data-ja="3つの競技" data-en="Three events">3つの競技</span>
+          <span data-ja="7方式の射出装置" data-en="Seven launch technologies">7方式の射出装置</span>
+          <span data-ja="Game Center ランキング" data-en="Game Center leaderboards">Game Center ランキング</span>
+          <span data-ja="日本語・English" data-en="English / Japanese">日本語・English</span>
+        </div>
+        <div class="cta-row">
+          <span class="soon" data-ja="App Store で近日予約開始" data-en="Pre-orders on the App Store soon">App Store で近日予約開始</span>
+          <a class="btn btn-lg btn-ghost" href="vector-launch_manual.html" data-ja="遊び方を読む（取扱説明書）" data-en="Read the manual">遊び方を読む（取扱説明書）</a>
+          <span class="cta-note" data-ja="iPhone · 基本無料（広告あり）· 配信日は決まりしだいお知らせします" data-en="iPhone · Free with ads · Release date to be announced">iPhone · 基本無料（広告あり）· 配信日は決まりしだいお知らせします</span>
+        </div>
+        <div class="hero-art">
+          <img src="assets/lp/vector-launch-hero.webp" width="1600" height="736" alt="発射直後の球が、射出装置のレールから砂漠の滑走路へ時速415キロで飛んでいく画面。">
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT PLAYS -->
+    <section id="how" class="section">
+      <div class="wrap">
+        <div class="rule">
+          <div class="kicker">HOW IT PLAYS</div>
+          <h2 data-ja="撃つ前に考え、撃ったあとに読む。" data-en="Think before the shot. Read it after.">撃つ前に考え、撃ったあとに読む。</h2>
+          <p class="body-text" data-ja="出力を上げれば速くなるとは限りません。装置には許容負荷があり、超えれば損失が増えます。球が軽ければ速く飛びますが、装置の可動部も一緒に加速するので、軽くするだけでは頭打ちになります。どこを変えれば記録が伸びるのかを、1発ごとの結果から探します。" data-en="More power is not always more speed. Every launcher has a load limit, and pushing past it wastes energy. A lighter ball flies faster, but the launcher’s moving parts accelerate with it, so lightness alone soon stops paying. Each shot tells you what to change next.">出力を上げれば速くなるとは限りません。装置には許容負荷があり、超えれば損失が増えます。球が軽ければ速く飛びますが、装置の可動部も一緒に加速するので、軽くするだけでは頭打ちになります。どこを変えれば記録が伸びるのかを、1発ごとの結果から探します。</p>
+          <div class="cards">
+            <div class="card">
+              <div class="num">01</div>
+              <h3 data-ja="組む — 装置・球・レール" data-en="Build — launcher, ball, rail">組む — 装置・球・レール</h3>
+              <p data-ja="スプリング式からフライホイール、空気圧、コイルガン、レールガン、プラズマ加速器、重力加速器まで7方式。装置ごとに出力・効率・安定性・許容負荷が違い、使える球も決まっています。" data-en="Seven launch technologies, from a spring and a flywheel to air pressure, a coilgun, a railgun, a plasma accelerator and a gravity accelerator. Each has its own force, efficiency, stability and load limit, and accepts its own kinds of ball.">スプリング式からフライホイール、空気圧、コイルガン、レールガン、プラズマ加速器、重力加速器まで7方式。装置ごとに出力・効率・安定性・許容負荷が違い、使える球も決まっています。</p>
+            </div>
+            <div class="card">
+              <div class="num">02</div>
+              <h3 data-ja="調整 — 出力と発射角度" data-en="Tune — power and angle">調整 — 出力と発射角度</h3>
+              <p data-ja="負荷計を見ながら出力を決め、角度を1°ずつ詰めます。気温・湿度・気圧・風も球の飛び方に効きます。迷ったら、左上のクイックガイドが過負荷や出力不足を知らせます。" data-en="Set the power while watching the load meter, and refine the angle one degree at a time. Temperature, humidity, pressure and wind all change the flight. The quick guide warns you about overloads and underpowered shots.">負荷計を見ながら出力を決め、角度を1°ずつ詰めます。気温・湿度・気圧・風も球の飛び方に効きます。迷ったら、左上のクイックガイドが過負荷や出力不足を知らせます。</p>
+            </div>
+            <div class="card">
+              <div class="num">03</div>
+              <h3 data-ja="発射 — 結果を読む" data-en="Launch — read the result">発射 — 結果を読む</h3>
+              <p data-ja="装填からレールの加速、飛翔、着地や衝突までをカメラが追います。結果画面には速度や軌道のグラフ、伝達損失、次の一手のヒント。前回の軌道が重なるので、変えた分の差が見えます。" data-en="The cameras follow every shot, from loading and the rail stroke to the flight and the landing or impact. The result page shows speed and flight graphs, transfer loss and a hint for the next shot, with your previous path drawn underneath.">装填からレールの加速、飛翔、着地や衝突までをカメラが追います。結果画面には速度や軌道のグラフ、伝達損失、次の一手のヒント。前回の軌道が重なるので、変えた分の差が見えます。</p>
+            </div>
+            <div class="card">
+              <div class="num">04</div>
+              <h3 data-ja="研究 — パーツを解放し、球を注文する" data-en="Research — unlock parts, order balls">研究 — パーツを解放し、球を注文する</h3>
+              <p data-ja="撃つたびに研究ポイントがたまり、新しい装置・レール・球の材質を解放できます。球は材質・直径・中空の割合・表面加工を指定して注文する消耗品。標準の鋼球だけは無料で何発でも撃てます。" data-en="Every shot earns research points that unlock new launchers, rails and ball materials. Balls are consumables you order by material, diameter, hollowness and surface finish. The standard steel ball is always free.">撃つたびに研究ポイントがたまり、新しい装置・レール・球の材質を解放できます。球は材質・直径・中空の割合・表面加工を指定して注文する消耗品。標準の鋼球だけは無料で何発でも撃てます。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EVENTS -->
+    <section id="events" class="section">
+      <div class="wrap">
+        <div class="rule">
+          <div class="kicker">THREE EVENTS</div>
+          <h2 data-ja="速さ、遠さ、壊す力。" data-en="Speed, distance, impact.">速さ、遠さ、壊す力。</h2>
+          <div class="events">
+            <div class="event">
+              <div class="name">SPEED</div>
+              <div class="what" data-ja="最高速度を競う" data-en="Top speed">最高速度を競う</div>
+              <p data-ja="レールで球をどこまで加速できるか。装置の出力と球の重さ、レールの長さと摩擦の組み合わせが勝負です。" data-en="How fast can the rail make the ball go? It comes down to the launcher’s force, the ball’s weight, and the rail’s length and friction.">レールで球をどこまで加速できるか。装置の出力と球の重さ、レールの長さと摩擦の組み合わせが勝負です。</p>
+            </div>
+            <div class="event">
+              <div class="name">DISTANCE</div>
+              <div class="what" data-ja="飛距離を競う" data-en="Longest distance">飛距離を競う</div>
+              <p data-ja="速さだけでは届きません。発射角度、空気抵抗の少ない表面加工、風向きを読んで、最初の着地点を遠くへ。" data-en="Speed alone will not get you there. Read the angle, a low-drag surface finish and the wind to push the first landing further out.">速さだけでは届きません。発射角度、空気抵抗の少ない表面加工、風向きを読んで、最初の着地点を遠くへ。</p>
+            </div>
+            <div class="event">
+              <div class="name">IMPACT</div>
+              <div class="what" data-ja="標的を壊して得点" data-en="Smash targets">標的を壊して得点</div>
+              <p data-ja="並べた標的に球を当てて壊します。重くて硬い球ほど効き、中心に近いほど高得点。標的の素材と配置は自分で変えられます。" data-en="Hit a row of targets and break them. Heavier, harder balls do more, and hits near the centre score higher. You choose the targets’ material and layout.">並べた標的に球を当てて壊します。重くて硬い球ほど効き、中心に近いほど高得点。標的の素材と配置は自分で変えられます。</p>
+            </div>
+          </div>
+          <p class="official" data-ja="公式競技に切り替えると、気象と標的がすべてのプレイヤーで共通になります。公式競技の記録は Game Center の歴代・週間ランキングに送られます（Game Center へのサインインは任意です）。" data-en="Switch to an official event and every player shares the same weather and targets. Official scores go to the all-time and weekly Game Center leaderboards (signing in to Game Center is optional).">公式競技に切り替えると、気象と標的がすべてのプレイヤーで共通になります。公式競技の記録は Game Center の歴代・週間ランキングに送られます（Game Center へのサインインは任意です）。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREENS -->
+    <section id="screens" class="section">
+      <div class="wrap">
+        <div class="rule">
+          <div class="kicker">SCREENS</div>
+          <div class="shots">
+            <figure>
+              <img src="assets/shots/vector-launch-01.webp" width="1434" height="660" loading="lazy" decoding="async" alt="IMPACT の画面。時速404キロの球が、滑走路に並んだ木箱の標的に当たる瞬間。">
+              <figcaption>
+                <div class="num">01</div>
+                <h3 data-ja="IMPACT — 標的に当たる瞬間" data-en="IMPACT — the moment of the hit">IMPACT — 標的に当たる瞬間</h3>
+                <p data-ja="衝突の前後はスローになり、カメラが回り込みます。" data-en="The shot slows down around the hit while the camera swings around.">衝突の前後はスローになり、カメラが回り込みます。</p>
+              </figcaption>
+            </figure>
+            <figure>
+              <img src="assets/shots/vector-launch-02.webp" width="1434" height="660" loading="lazy" decoding="async" alt="ホーム画面。中央にレールガンの射出装置、右に競技・出力・発射角度・負荷計、下に装置・球・レールの欄。">
+              <figcaption>
+                <div class="num">02</div>
+                <h3 data-ja="ホームで組んで、調整する" data-en="Build and tune from home">ホームで組んで、調整する</h3>
+                <p data-ja="競技、出力、角度、負荷計。下の3枚で装置・球・レールを換えます。" data-en="Event, power, angle and load meter. The three cards below swap the launcher, ball and rail.">競技、出力、角度、負荷計。下の3枚で装置・球・レールを換えます。</p>
+              </figcaption>
+            </figure>
+            <figure>
+              <img src="assets/shots/vector-launch-03.webp" width="1434" height="660" loading="lazy" decoding="async" alt="球の注文画面。材質にチタン、表面加工にディンプルを選び、直径44センチ、中空80パーセントの球の性能が右に出ている。">
+              <figcaption>
+                <div class="num">03</div>
+                <h3 data-ja="球は仕様を決めて注文する" data-en="Order balls to your own spec">球は仕様を決めて注文する</h3>
+                <p data-ja="材質・表面加工・直径・中空。重さや空気抵抗、反発が変わります。" data-en="Material, finish, diameter and hollowness change its weight, drag and rebound.">材質・表面加工・直径・中空。重さや空気抵抗、反発が変わります。</p>
+              </figcaption>
+            </figure>
+            <figure>
+              <img src="assets/shots/vector-launch-04.webp" width="1434" height="660" loading="lazy" decoding="async" alt="DISTANCE の結果画面。自己ベスト更新の495.99メートルと、高さと水平距離の放物線のグラフ。">
+              <figcaption>
+                <div class="num">04</div>
+                <h3 data-ja="結果から次の1発を考える" data-en="Plan the next shot from the result">結果から次の1発を考える</h3>
+                <p data-ja="最高速度、飛距離、滞空時間、伝達損失。軌道のグラフとヒント付き。" data-en="Top speed, distance, airtime and transfer loss, with a flight graph and a hint.">最高速度、飛距離、滞空時間、伝達損失。軌道のグラフとヒント付き。</p>
+              </figcaption>
+            </figure>
+            <figure>
+              <img src="assets/shots/vector-launch-05.webp" width="1434" height="660" loading="lazy" decoding="async" alt="カスタム画面。コイルガン、レールガン、プラズマ加速器の一覧と、レールガンの出力・効率・安定性・許容負荷。">
+              <figcaption>
+                <div class="num">05</div>
+                <h3 data-ja="研究で、次の装置へ" data-en="Research your way to the next launcher">研究で、次の装置へ</h3>
+                <p data-ja="装置は1台ずつ解放します。その先は、解放するまで分かりません。" data-en="Launchers open one at a time. What comes after stays hidden until you get there.">装置は1台ずつ解放します。その先は、解放するまで分かりません。</p>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STORE -->
+    <section id="store" class="section">
+      <div class="wrap">
+        <div class="rule">
+          <div class="kicker">AVAILABILITY</div>
+          <h2 data-ja="App Store で、近日予約開始。" data-en="Pre-orders open soon on the App Store.">App Store で、近日予約開始。</h2>
+          <div class="store">
+            <ul>
+              <li data-ja="iPhone 向け（横画面）。日本語と英語に対応" data-en="For iPhone, played in landscape. English and Japanese">iPhone 向け（横画面）。日本語と英語に対応</li>
+              <li data-ja="発射回数は最大10発で、30分ごとに1発回復します" data-en="Up to 10 shots, with one more every 30 minutes">発射回数は最大10発で、30分ごとに1発回復します</li>
+              <li data-ja="広告を見ると5発回復（上限10発・1日5回まで）。広告は自分で選んだときだけ流れます" data-en="Watch an ad to get 5 shots back (up to 10 in stock, 5 times a day). Ads play only when you choose to">広告を見ると5発回復（上限10発・1日5回まで）。広告は自分で選んだときだけ流れます</li>
+              <li data-ja="公式競技には別枠の10発があり、記録は Game Center のランキングへ" data-en="Official events have their own 10 shots, and their scores go to Game Center">公式競技には別枠の10発があり、記録は Game Center のランキングへ</li>
+              <li data-ja="遊び方は、タイトル画面の4項目からチュートリアルで確かめられます" data-en="Each of the four steps on the title screen opens a tutorial">遊び方は、タイトル画面の4項目からチュートリアルで確かめられます</li>
+            </ul>
+            <div class="store-box">
+              <div class="label" data-ja="価格" data-en="Price">価格</div>
+              <p class="price" data-ja="基本無料" data-en="Free">基本無料</p>
+              <p class="sub" data-ja="広告あり・アプリ内課金なし。配信日は決まりしだいこのページでお知らせします。" data-en="Contains ads. No in-app purchases. The release date will be announced on this page.">広告あり・アプリ内課金なし。配信日は決まりしだいこのページでお知らせします。</p>
+              <span class="soon" data-ja="App Store で近日予約開始" data-en="Pre-orders on the App Store soon">App Store で近日予約開始</span>
+              <a class="btn btn-lg btn-ghost" href="vector-launch_manual.html" data-ja="取扱説明書を読む" data-en="Read the manual">取扱説明書を読む</a>
+              <p class="fine" data-ja="ご質問や不具合は、お問い合わせフォームへ。" data-en="For questions and bug reports, use the contact form.">ご質問や不具合は、お問い合わせフォームへ。</p>
+              <p class="fine"><a href="contact.html?product=Vector%20Launch" data-ja="お問い合わせフォームを開く →" data-en="Open the contact form →">お問い合わせフォームを開く →</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLOSING -->
+    <section class="section">
+      <div class="wrap">
+        <div class="rule closing">
+          <h2>VECTOR LAUNCH</h2>
+          <p class="cta-note" data-ja="物理試射ゲーム · iPhone · 基本無料（広告あり）· App Store で近日予約開始" data-en="Physics test-launch game · iPhone · Free with ads · Pre-orders on the App Store soon">物理試射ゲーム · iPhone · 基本無料（広告あり）· App Store で近日予約開始</p>
+          <a class="btn btn-lg" href="vector-launch_manual.html" data-ja="取扱説明書" data-en="Manual">取扱説明書</a>
+          <a class="btn btn-lg btn-ghost" href="vector-launch_privacy.html" data-ja="プライバシーポリシー" data-en="Privacy Policy">プライバシーポリシー</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <a href="index.html">&larr; RustyWorks</a>
+      <a href="site_privacy.html" data-ja="サイトのポリシー" data-en="Site policy">サイトのポリシー</a>
+      <span>&copy; RustyWorks</span>
+    </div>
+  </footer>
+<!-- 製品まわりの共通フッター（README「LP の決まりごと」4番）。3ページに同じ塊を置く。
+     ストアは App Store のページができたら足す（予約開始まではリンク先が無いので出さない） -->
+<nav class="rw-product-footer" aria-label="関連ページ" style="border-top:1px solid #e4e4e7;margin:0;padding:20px 24px 26px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 16px;font-family:system-ui,-apple-system,'Hiragino Sans','Noto Sans JP',sans-serif;font-size:13px;line-height:1.6;">
+      <a href="index.html" style="color:#5f6368;text-decoration:none;" data-ja="RustyWorks" data-en="RustyWorks">RustyWorks</a>
+      <span aria-hidden="true" style="color:#c9ccd1;">·</span>
+      <a href="vector-launch.html" style="color:#5f6368;text-decoration:none;" data-ja="製品ページ" data-en="Product">製品ページ</a>
+      <span aria-hidden="true" style="color:#c9ccd1;">·</span>
+      <a href="vector-launch_manual.html" style="color:#5f6368;text-decoration:none;" data-ja="取扱説明書" data-en="Manual">取扱説明書</a>
+      <span aria-hidden="true" style="color:#c9ccd1;">·</span>
+      <a href="vector-launch_privacy.html" style="color:#5f6368;text-decoration:none;" data-ja="プライバシー" data-en="Privacy">プライバシー</a>
+      <span aria-hidden="true" style="color:#c9ccd1;">·</span>
+      <a href="site_privacy.html" style="color:#5f6368;text-decoration:none;" data-ja="サイトのポリシー" data-en="Site Policy">サイトのポリシー</a>
+</nav>
+<script>
+(function () {
+  // 日英切替。サイト共通の作法（loot-mule.html などと同じ）。
+  // 選択は localStorage の 'rw-lang' に持つので、ページを移っても保たれる。
+  // ⚠️ textContent を差し替えるので、訳を付ける要素の中に別のタグを入れないこと。
+  var KEY = 'rw-lang';
+  var buttons = document.querySelectorAll('.lang button');
+  var nodes = document.querySelectorAll('[data-ja][data-en]');
+  function apply(lang) {
+    document.documentElement.lang = lang;
+    nodes.forEach(function (el) {
+      var text = el.getAttribute('data-' + lang);
+      if (text !== null) el.textContent = text;
+    });
+    buttons.forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
+    });
+    try { localStorage.setItem(KEY, lang); } catch (e) {}
+  }
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () { apply(b.dataset.lang); });
+  });
+  var saved = null;
+  // 言語は強い順に決める。1. URL の ?lang  2. 前回の選択  3. 既定は日本語。
+  try {
+    var q = new URLSearchParams(location.search).get('lang');
+    if (q === 'en' || q === 'ja') {
+      saved = q;
+      localStorage.setItem(KEY, q);
+    }
+  } catch (e) {}
+  if (!saved) { try { saved = localStorage.getItem(KEY); } catch (e) {} }
+  if (!saved) saved = 'ja';
+  if (saved === 'en') apply('en');
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "04f66ad1837a4b63af68beb6e835358f"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

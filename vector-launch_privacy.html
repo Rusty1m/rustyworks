@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vector Launch プライバシーポリシー | RustyWorks</title>
+<link rel="canonical" href="https://rustyworks.jp/vector-launch_privacy.html">
+<meta name="description" content="Vector Launch のプライバシーポリシー。端末内のセーブ、Game Center への公式記録の送信、Google AdMob の広告、記録の削除について。">
+<link rel="icon" href="assets/icons/vector-launch.png">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#ffffff; --panel:#f7f7f8; --line:#e4e4e7; --ink:#111214; --ink-2:#2f3237; --muted:#5f6368; --faint:#8a8d93; --accent:#3f6212; --accent-hover:#2f4a0d; --lime:#c4f03a; --frame:#0d1117; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--ink); font-family: 'Zen Kaku Gothic New', system-ui, sans-serif; line-height: 1.9; }
+  a { color: var(--accent); }
+  a:hover { color: var(--accent-hover); }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 28px; }
+  .nav { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .nav-in { height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 16px; font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; }
+  .nav-in a { text-decoration: none; color: var(--muted); }
+  .nav-links { display: flex; gap: 20px; }
+  .lang { display: flex; align-items: center; gap: 2px; }
+  .lang button { font: inherit; background: none; border: 0; cursor: pointer; color: var(--faint); padding: 4px 6px; }
+  .lang button[aria-pressed="true"] { color: var(--ink); }
+  .lang .sep { color: #c9ccd1; }
+  header.intro { padding: 72px 0 36px; border-bottom: 1px solid var(--line); }
+  .eyebrow { font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; letter-spacing: .14em; color: var(--accent); }
+  .eyebrow::before { content: "///"; color: var(--lime); background: var(--frame); padding: 1px 6px; margin-right: 10px; border-radius: 3px; font-weight: 700; }
+  h1 { font-size: 34px; font-weight: 700; margin: 14px 0 12px; line-height: 1.35; }
+  .lead { color: var(--muted); }
+  .updated { margin-top: 14px; font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; color: var(--faint); }
+  main section { padding: 34px 0; border-bottom: 1px solid var(--line); }
+  h2 { font-size: 20px; font-weight: 700; margin-bottom: 12px; }
+  p { color: var(--ink-2); }
+  p + p, p + ul, ul + p { margin-top: 12px; }
+  ul { padding-left: 1.3em; color: var(--ink-2); }
+  li + li { margin-top: 6px; }
+  .summary { margin-top: 28px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 20px 24px; }
+  .site-foot { padding: 34px 0; font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; color: var(--muted); }
+  .site-foot .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .site-foot a { color: var(--muted); text-decoration: none; }
+  @media (max-width: 600px) { .nav-links { display: none; } h1 { font-size: 28px; } }
+</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a href="index.html">&larr; RustyWorks</a>
+    <div class="nav-links">
+      <a href="vector-launch.html">Vector Launch</a>
+      <a href="vector-launch_manual.html" data-ja="取扱説明書" data-en="Manual">取扱説明書</a>
+      <a href="vector-launch_privacy.html" data-ja="プライバシー" data-en="Privacy">プライバシー</a>
+    </div>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="ja" aria-pressed="true">JA</button>
+      <span class="sep">/</span>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap">
+  <header class="intro">
+    <p class="eyebrow">VECTOR LAUNCH</p>
+    <h1 data-ja="プライバシーポリシー" data-en="Privacy Policy">プライバシーポリシー</h1>
+    <p class="lead" data-ja="RustyWorks が提供する iPhone 向けゲーム「Vector Launch」（以下、本アプリ）における情報の取り扱いを説明します。" data-en="This policy describes how Vector Launch, an iPhone game provided by RustyWorks (the “app”), handles information.">RustyWorks が提供する iPhone 向けゲーム「Vector Launch」（以下、本アプリ）における情報の取り扱いを説明します。</p>
+    <p class="updated"><span data-ja="最終更新日：" data-en="Last updated: ">最終更新日：</span><time datetime="2026-12-20">2026-12-20</time></p>
+    <div class="summary">
+      <p data-ja="要点：本アプリはアカウント登録を求めず、開発者のサーバーへ情報を送りません。外部へ出ていくのは、Game Center にサインインしているときの公式競技の記録（送り先は Apple）と、広告を見ることを自分で選んだときに広告 SDK が扱う情報（送り先は Google）の2つだけです。" data-en="In short: the app needs no account and sends nothing to a developer server. Only two things leave your device: official-event scores while you are signed in to Game Center (sent to Apple), and the information the advertising SDK handles when you choose to watch an ad (sent to Google).">要点：本アプリはアカウント登録を求めず、開発者のサーバーへ情報を送りません。外部へ出ていくのは、Game Center にサインインしているときの公式競技の記録（送り先は Apple）と、広告を見ることを自分で選んだときに広告 SDK が扱う情報（送り先は Google）の2つだけです。</p>
+    </div>
+  </header>
+
+  <main>
+    <section id="device">
+      <h2 data-ja="1．端末に保存する情報" data-en="1. Information stored on your device">1．端末に保存する情報</h2>
+      <p data-ja="ゲームの進行（研究ポイント、解放したパーツと球、自己ベスト、試射履歴と軌道、設定、発射回数、チュートリアルの既読など）は、本アプリの中だけに保存します。開発者のサーバーに送信したり、広告リクエストに含めたりすることはありません。" data-en="Your progress (research points, unlocked parts and balls, personal bests, shot history and flight paths, settings, remaining shots, tutorials you have finished, and so on) is stored only inside the app. It is never sent to a developer server or included in ad requests.">ゲームの進行（研究ポイント、解放したパーツと球、自己ベスト、試射履歴と軌道、設定、発射回数、チュートリアルの既読など）は、本アプリの中だけに保存します。開発者のサーバーに送信したり、広告リクエストに含めたりすることはありません。</p>
+      <p data-ja="発射回数の回復を数えるために、端末が起動してからの経過時間と、起動ごとに変わる識別子を読み取ります。これは端末の時刻を変えても回復が早まらないようにするためで、端末の外には送りません。" data-en="To count the recovery of shots, the app reads the time since the device started and an identifier that changes with each start. This keeps changes to the device clock from speeding up recovery; neither value leaves the device.">発射回数の回復を数えるために、端末が起動してからの経過時間と、起動ごとに変わる識別子を読み取ります。これは端末の時刻を変えても回復が早まらないようにするためで、端末の外には送りません。</p>
+      <p data-ja="iOS のバックアップ設定によっては、端末のバックアップにセーブが含まれる場合があります。" data-en="Depending on your iOS backup settings, your save may be included in device backups.">iOS のバックアップ設定によっては、端末のバックアップにセーブが含まれる場合があります。</p>
+    </section>
+
+    <section id="gamecenter">
+      <h2 data-ja="2．Game Center" data-en="2. Game Center">2．Game Center</h2>
+      <p data-ja="本アプリはランキングに Apple の Game Center を使います。サインインは任意で、しなくてもすべての競技を遊べます。" data-en="The app uses Apple’s Game Center for its leaderboards. Signing in is optional; every event can be played without it.">本アプリはランキングに Apple の Game Center を使います。サインインは任意で、しなくてもすべての競技を遊べます。</p>
+      <p data-ja="Game Center にサインインしているときは、公式競技の記録（スコア）を Game Center に送信します。送った記録は、あなたの Game Center のニックネームとともにランキングに表示され、他のプレイヤーも見られます。通常試射の記録は送りません。" data-en="While you are signed in, scores from official events are sent to Game Center. They appear on the leaderboards with your Game Center nickname, where other players can see them. Scores from practice shots are not sent.">Game Center にサインインしているときは、公式競技の記録（スコア）を Game Center に送信します。送った記録は、あなたの Game Center のニックネームとともにランキングに表示され、他のプレイヤーも見られます。通常試射の記録は送りません。</p>
+      <p data-ja="オフラインのときやサインインする前に撃った公式競技の記録は、次に接続したときに送るため、Game Center のプレイヤー識別子とともに端末内に保存します。この識別子は、記録を正しいプレイヤーの分として送るためだけに使います。" data-en="Official scores made offline or before you sign in are kept on the device, together with your Game Center player identifier, and sent the next time you connect. The identifier is used only to send those scores for the right player.">オフラインのときやサインインする前に撃った公式競技の記録は、次に接続したときに送るため、Game Center のプレイヤー識別子とともに端末内に保存します。この識別子は、記録を正しいプレイヤーの分として送るためだけに使います。</p>
+      <p data-ja="Game Center のサインインや公開範囲は、端末の「設定」→「Game Center」で変更できます。" data-en="You can manage your Game Center sign-in and visibility under Settings &gt; Game Center on your device.">Game Center のサインインや公開範囲は、端末の「設定」→「Game Center」で変更できます。</p>
+      <ul><li><a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener" data-ja="Apple のプライバシーポリシー" data-en="Apple Privacy Policy">Apple のプライバシーポリシー</a></li></ul>
+    </section>
+
+    <section id="ads">
+      <h2 data-ja="3．広告配信と第三者による情報の取り扱い" data-en="3. Advertising and third-party data handling">3．広告配信と第三者による情報の取り扱い</h2>
+      <p data-ja="本アプリは、発射回数を回復するための動画広告（リワード広告）に Google AdMob を、広告に関する同意と選択の管理に Google User Messaging Platform を使います。広告は、発射回数の画面で「広告で +5 発」を自分で選んだときだけ読み込まれ、表示されます。" data-en="The app uses Google AdMob for the video ads (rewarded ads) that restore shots, and Google User Messaging Platform to manage ad consent and privacy choices. An ad is loaded and shown only when you choose “+5 shots with an ad” on the Shots page.">本アプリは、発射回数を回復するための動画広告（リワード広告）に Google AdMob を、広告に関する同意と選択の管理に Google User Messaging Platform を使います。広告は、発射回数の画面で「広告で +5 発」を自分で選んだときだけ読み込まれ、表示されます。</p>
+      <p data-ja="広告 SDK は、接続元の IP アドレスやそこから推定されるおおまかな位置情報、端末の情報、広告の表示・操作に関する情報、クラッシュや動作性能の情報を取得する場合があります。Google はこれらを、広告の配信・測定、不正防止、サービスの診断・改善などに使用します。" data-en="The advertising SDK may collect your IP address and the approximate location inferred from it, device information, information about ads shown and your interactions with them, and crash or performance data. Google may use this information to serve and measure ads, prevent fraud, and diagnose or improve its services.">広告 SDK は、接続元の IP アドレスやそこから推定されるおおまかな位置情報、端末の情報、広告の表示・操作に関する情報、クラッシュや動作性能の情報を取得する場合があります。Google はこれらを、広告の配信・測定、不正防止、サービスの診断・改善などに使用します。</p>
+      <p data-ja="本アプリは iOS のトラッキング許可を求めません。そのため、広告識別子（IDFA）は使われません。" data-en="The app does not ask for permission to track you in iOS, so the advertising identifier (IDFA) is not used.">本アプリは iOS のトラッキング許可を求めません。そのため、広告識別子（IDFA）は使われません。</p>
+      <ul>
+        <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener" data-ja="Google のプライバシーポリシー" data-en="Google Privacy Policy">Google のプライバシーポリシー</a></li>
+        <li><a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener" data-ja="Google が提携先のアプリでデータを使用する方法" data-en="How Google uses data from partner apps">Google が提携先のアプリでデータを使用する方法</a></li>
+        <li><a href="https://developers.google.com/admob/ios/privacy/data-disclosure" target="_blank" rel="noopener" data-ja="Google Mobile Ads SDK のデータ開示" data-en="Google Mobile Ads SDK data disclosure">Google Mobile Ads SDK のデータ開示</a></li>
+      </ul>
+    </section>
+
+    <section id="choices">
+      <h2 data-ja="4．広告のプライバシー設定" data-en="4. Advertising privacy choices">4．広告のプライバシー設定</h2>
+      <p data-ja="法令上必要な地域では、最初に広告を読み込む前に Google の同意画面を表示します。同意しない場合も、30分ごとの回復で遊び続けられます。選択を変えたいときは、発射回数の画面に表示される「広告のプライバシー設定」から変更できます（必要な地域でのみ表示されます）。" data-en="Where the law requires it, Google’s consent form appears before the first ad is loaded. If you decline, you can keep playing with the shots that recover every 30 minutes. To change your choices, use “Ad privacy settings” on the Shots page (shown only where required).">法令上必要な地域では、最初に広告を読み込む前に Google の同意画面を表示します。同意しない場合も、30分ごとの回復で遊び続けられます。選択を変えたいときは、発射回数の画面に表示される「広告のプライバシー設定」から変更できます（必要な地域でのみ表示されます）。</p>
+    </section>
+
+    <section id="deletion">
+      <h2 data-ja="5．保存期間と削除" data-en="5. Retention and deletion">5．保存期間と削除</h2>
+      <p data-ja="セーブは、端末から本アプリを削除するまで端末に残ります。本アプリを削除すると、セーブと送信待ちの記録も消えます。既に作られた端末バックアップは、iOS の設定から管理してください。" data-en="Your save stays on the device until you delete the app. Deleting the app also removes the save and any scores waiting to be sent. Existing device backups are managed in iOS settings.">セーブは、端末から本アプリを削除するまで端末に残ります。本アプリを削除すると、セーブと送信待ちの記録も消えます。既に作られた端末バックアップは、iOS の設定から管理してください。</p>
+      <p data-ja="Game Center に送った記録は Apple のサービス上で管理され、Google の広告 SDK が扱う情報の保持期間や削除は Google のプライバシーポリシーに従います。Game Center の記録について削除などのご要望があれば、下記の窓口へお問い合わせください。Apple が提供する手段の範囲で対応します。" data-en="Scores sent to Game Center are kept by Apple’s service, and the retention and deletion of information handled by Google’s advertising SDK follow Google’s Privacy Policy. If you would like a Game Center score removed, contact us below and we will act within the means Apple provides.">Game Center に送った記録は Apple のサービス上で管理され、Google の広告 SDK が扱う情報の保持期間や削除は Google のプライバシーポリシーに従います。Game Center の記録について削除などのご要望があれば、下記の窓口へお問い合わせください。Apple が提供する手段の範囲で対応します。</p>
+    </section>
+
+    <section id="contact">
+      <h2 data-ja="6．変更とお問い合わせ" data-en="6. Changes and contact">6．変更とお問い合わせ</h2>
+      <p data-ja="内容を更新したときは、このページの最終更新日を変更します。ポリシーに関するご質問は、下記の窓口へお問い合わせください。" data-en="When this policy changes, the date at the top of this page is updated. For questions about this policy, please contact us below.">内容を更新したときは、このページの最終更新日を変更します。ポリシーに関するご質問は、下記の窓口へお問い合わせください。</p>
+      <p><a href="contact.html?product=Vector%20Launch" data-ja="お問い合わせフォーム" data-en="Contact form">お問い合わせフォーム</a> · <a href="mailto:rustyworks.games@gmail.com">rustyworks.games@gmail.com</a></p>
+    </section>
+  </main>
+</div>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <a href="index.html">&larr; RustyWorks</a>
+    <span>&copy; RustyWorks</span>
+  </div>
+</footer>
+<!-- 製品まわりの共通フッター（README「LP の決まりごと」4番）。3ページに同じ塊を置く -->
+<nav class="rw-product-footer" aria-label="関連ページ" style="border-top:1px solid #e4e4e7;margin:0;padding:20px 24px 26px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 16px;font-family:system-ui,-apple-system,'Hiragino Sans','Noto Sans JP',sans-serif;font-size:13px;line-height:1.6;">
+      <a href="index.html" style="color:#5f6368;text-decoration:none;" data-ja="RustyWorks" data-en="RustyWorks">RustyWorks</a>
+      <span aria-hidden="true" style="color:#c9ccd1;">·</span>
+      <a href="vector-launch.html" style="color:#5f6368;text-decoration:none;" data-ja="製品ページ" data-en="Product">製品ページ</a>
+      <span aria-hidden="true" style="color:#c9ccd1;">·</span>
+      <a href="vector-launch_manual.html" style="color:#5f6368;text-decoration:none;" data-ja="取扱説明書" data-en="Manual">取扱説明書</a>
+      <span aria-hidden="true" style="color:#c9ccd1;">·</span>
+      <a href="vector-launch_privacy.html" style="color:#5f6368;text-decoration:none;" data-ja="プライバシー" data-en="Privacy">プライバシー</a>
+      <span aria-hidden="true" style="color:#c9ccd1;">·</span>
+      <a href="site_privacy.html" style="color:#5f6368;text-decoration:none;" data-ja="サイトのポリシー" data-en="Site Policy">サイトのポリシー</a>
+</nav>
+<script>
+(function () {
+  // 日英切替（サイト共通）。⚠️ 訳を付ける要素の中に別のタグを入れないこと。
+  var KEY = 'rw-lang';
+  var buttons = document.querySelectorAll('.lang button');
+  var nodes = document.querySelectorAll('[data-ja][data-en]');
+  function apply(lang) {
+    document.documentElement.lang = lang;
+    nodes.forEach(function (el) {
+      var text = el.getAttribute('data-' + lang);
+      if (text !== null) el.textContent = text;
+    });
+    buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === lang)); });
+    try { localStorage.setItem(KEY, lang); } catch (e) {}
+  }
+  buttons.forEach(function (b) { b.addEventListener('click', function () { apply(b.dataset.lang); }); });
+  var saved = null;
+  try {
+    var q = new URLSearchParams(location.search).get('lang');
+    if (q === 'en' || q === 'ja') { saved = q; localStorage.setItem(KEY, q); }
+  } catch (e) {}
+  if (!saved) { try { saved = localStorage.getItem(KEY); } catch (e) {} }
+  if (!saved) saved = 'ja';
+  if (saved === 'en') apply('en');
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "04f66ad1837a4b63af68beb6e835358f"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
