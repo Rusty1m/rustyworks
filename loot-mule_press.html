@@ -161,6 +161,7 @@
   .art img { image-rendering: auto; object-fit: contain; aspect-ratio: 16/9; }
   .dl { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
   .press video { width: 100%; border-radius: 8px; background: var(--frame); }
+  html:lang(ja) .only-en, html:lang(en) .only-ja { display: none; }
   .note { font-size: 14px; color: var(--muted); }
   .dl .btn:not(.btn-sm) { font-size: 13.5px; padding: 12px 20px; }
   .stream { background: var(--panel); border: 1px solid rgba(138,63,20,.3); border-radius: 10px; padding: 22px 26px; }
@@ -191,12 +192,12 @@
 
   <main class="press">
     <section class="wrap" style="padding-top:40px;padding-bottom:20px;">
-      <div class="kicker">PRESS KIT · STEAM 2026.12.22 · DEMO OUT NOW</div>
+      <div class="kicker">PRESS KIT · OUT NOW ON STEAM · FREE DEMO</div>
       <h1>LOOT MULE</h1>
       <p class="lead" data-ja="深く潜り、持てるだけ拾って、生きて拠点へ帰る。ターン制のダンジョン・ローグライト。潜るほど、奪うほどダンジョンに気づかれ、やがて番人が追ってくる。死ねば持ち物も装備も全部失う。行きは探索、帰りは死闘。" data-en="A turn-based dungeon roguelite. Dive deep, grab all you can carry, and make it back alive. The deeper you go and the more you take, the more the dungeon notices you, until its Warden comes hunting. Die, and you lose everything you carried.">深く潜り、持てるだけ拾って、生きて拠点へ帰る。ターン制のダンジョン・ローグライト。潜るほど、奪うほどダンジョンに気づかれ、やがて番人が追ってくる。死ねば持ち物も装備も全部失う。行きは探索、帰りは死闘。</p>
       <div class="dl">
-        <a class="btn" href="assets/press/loot-mule/LOOT-MULE-presskit.zip" download data-ja="素材をまとめてダウンロード（ZIP・18.7 MB）" data-en="Download everything (ZIP, 18.7 MB)">素材をまとめてダウンロード（ZIP・18.7 MB）</a>
-        <a class="btn btn-ghost" href="https://store.steampowered.com/app/5577780/?utm_source=presskit" target="_blank" rel="noopener" data-ja="Steam ストアページ（体験版）" data-en="Steam store page (demo)">Steam ストアページ（体験版）</a>
+        <a class="btn" href="assets/press/loot-mule/LOOT-MULE-presskit.zip" download data-ja="素材をまとめてダウンロード（ZIP・14.5 MB）" data-en="Download everything (ZIP, 14.5 MB)">素材をまとめてダウンロード（ZIP・14.5 MB）</a>
+        <a class="btn btn-ghost" href="https://store.steampowered.com/app/5577780/?utm_source=presskit" target="_blank" rel="noopener" data-ja="Steam ストアページ（体験版あり）" data-en="Steam store page (free demo)">Steam ストアページ（体験版あり）</a>
       </div>
 
       <h2 data-ja="配信・動画について" data-en="Streaming and videos">配信・動画について</h2>
@@ -244,10 +245,12 @@
       </ul>
 
       <h2 data-ja="トレーラー" data-en="Trailer">トレーラー</h2>
-      <video controls preload="metadata" playsinline poster="assets/press/loot-mule/thumbs/ja/01_manor.webp" src="assets/press/loot-mule/LOOT-MULE-trailer-en.mp4"></video>
+      <video class="only-ja" controls preload="none" playsinline poster="assets/press/loot-mule/thumbs/ja/00_title.webp" src="assets/press/loot-mule/LOOT-MULE-trailer-ja.mp4"></video>
+      <video class="only-en" controls preload="none" playsinline poster="assets/press/loot-mule/thumbs/en/00_title.webp" src="assets/press/loot-mule/LOOT-MULE-trailer-en.mp4"></video>
       <div class="dl">
         <a class="btn btn-ghost btn-sm" href="assets/press/loot-mule/LOOT-MULE-trailer-ja.mp4" download data-ja="トレーラー（日本語・1080p）" data-en="Trailer (Japanese, 1080p)">トレーラー（日本語・1080p）</a>
         <a class="btn btn-ghost btn-sm" href="assets/press/loot-mule/LOOT-MULE-trailer-en.mp4" download data-ja="トレーラー（英語・1080p）" data-en="Trailer (English, 1080p)">トレーラー（英語・1080p）</a>
+        <a class="btn btn-ghost btn-sm" href="https://www.youtube.com/watch?v=RJw4AlBN2Io" target="_blank" rel="noopener">YouTube</a>
       </div>
 
       <h2 data-ja="スクリーンショット" data-en="Screenshots">スクリーンショット</h2>
@@ -261,6 +264,8 @@
           <figure><a href="assets/press/loot-mule/shots/en/loot-mule_en_06_tree.png" target="_blank" rel="noopener"><img src="assets/press/loot-mule/thumbs/en/06_tree.webp" alt="LOOT MULE Skill tree" loading="lazy" width="960" height="540"></a><figcaption data-ja="スキルツリー（英語の画面）" data-en="Skill tree (English UI)">スキルツリー（英語の画面）</figcaption></figure>
           <figure><a href="assets/press/loot-mule/shots/en/loot-mule_en_07_town.png" target="_blank" rel="noopener"><img src="assets/press/loot-mule/thumbs/en/07_town.webp" alt="LOOT MULE Town" loading="lazy" width="960" height="540"></a><figcaption data-ja="拠点（英語の画面）" data-en="Town (English UI)">拠点（英語の画面）</figcaption></figure>
           <figure><a href="assets/press/loot-mule/shots/en/loot-mule_en_08_returned.png" target="_blank" rel="noopener"><img src="assets/press/loot-mule/thumbs/en/08_returned.webp" alt="LOOT MULE Returned" loading="lazy" width="960" height="540"></a><figcaption data-ja="生還（英語の画面）" data-en="Returned (English UI)">生還（英語の画面）</figcaption></figure>
+          <figure><a href="assets/press/loot-mule/shots/en/loot-mule_en_09_trade.png" target="_blank" rel="noopener"><img src="assets/press/loot-mule/thumbs/en/09_trade.webp" alt="LOOT MULE Trade" loading="lazy" width="960" height="540"></a><figcaption data-ja="売買（英語の画面）" data-en="Trade (English UI)">売買（英語の画面）</figcaption></figure>
+          <figure><a href="assets/press/loot-mule/shots/en/loot-mule_en_10_equip.png" target="_blank" rel="noopener"><img src="assets/press/loot-mule/thumbs/en/10_equip.webp" alt="LOOT MULE Equipment" loading="lazy" width="960" height="540"></a><figcaption data-ja="装備（英語の画面）" data-en="Equipment (English UI)">装備（英語の画面）</figcaption></figure>
           <figure><a href="assets/press/loot-mule/shots/ja/loot-mule_ja_00_title.png" target="_blank" rel="noopener"><img src="assets/press/loot-mule/thumbs/ja/00_title.webp" alt="LOOT MULE Title" loading="lazy" width="960" height="540"></a><figcaption data-ja="タイトル（日本語の画面）" data-en="Title (Japanese UI)">タイトル（日本語の画面）</figcaption></figure>
           <figure><a href="assets/press/loot-mule/shots/ja/loot-mule_ja_01_manor.png" target="_blank" rel="noopener"><img src="assets/press/loot-mule/thumbs/ja/01_manor.webp" alt="LOOT MULE The Old Manor" loading="lazy" width="960" height="540"></a><figcaption data-ja="古びた屋敷（日本語の画面）" data-en="The Old Manor (Japanese UI)">古びた屋敷（日本語の画面）</figcaption></figure>
           <figure><a href="assets/press/loot-mule/shots/ja/loot-mule_ja_02_catacomb.png" target="_blank" rel="noopener"><img src="assets/press/loot-mule/thumbs/ja/02_catacomb.webp" alt="LOOT MULE The Catacombs" loading="lazy" width="960" height="540"></a><figcaption data-ja="地下墓地（日本語の画面）" data-en="The Catacombs (Japanese UI)">地下墓地（日本語の画面）</figcaption></figure>
@@ -269,6 +274,8 @@
           <figure><a href="assets/press/loot-mule/shots/ja/loot-mule_ja_06_tree.png" target="_blank" rel="noopener"><img src="assets/press/loot-mule/thumbs/ja/06_tree.webp" alt="LOOT MULE Skill tree" loading="lazy" width="960" height="540"></a><figcaption data-ja="スキルツリー（日本語の画面）" data-en="Skill tree (Japanese UI)">スキルツリー（日本語の画面）</figcaption></figure>
           <figure><a href="assets/press/loot-mule/shots/ja/loot-mule_ja_07_town.png" target="_blank" rel="noopener"><img src="assets/press/loot-mule/thumbs/ja/07_town.webp" alt="LOOT MULE Town" loading="lazy" width="960" height="540"></a><figcaption data-ja="拠点（日本語の画面）" data-en="Town (Japanese UI)">拠点（日本語の画面）</figcaption></figure>
           <figure><a href="assets/press/loot-mule/shots/ja/loot-mule_ja_08_returned.png" target="_blank" rel="noopener"><img src="assets/press/loot-mule/thumbs/ja/08_returned.webp" alt="LOOT MULE Returned" loading="lazy" width="960" height="540"></a><figcaption data-ja="生還（日本語の画面）" data-en="Returned (Japanese UI)">生還（日本語の画面）</figcaption></figure>
+          <figure><a href="assets/press/loot-mule/shots/ja/loot-mule_ja_09_trade.png" target="_blank" rel="noopener"><img src="assets/press/loot-mule/thumbs/ja/09_trade.webp" alt="LOOT MULE Trade" loading="lazy" width="960" height="540"></a><figcaption data-ja="売買（日本語の画面）" data-en="Trade (Japanese UI)">売買（日本語の画面）</figcaption></figure>
+          <figure><a href="assets/press/loot-mule/shots/ja/loot-mule_ja_10_equip.png" target="_blank" rel="noopener"><img src="assets/press/loot-mule/thumbs/ja/10_equip.webp" alt="LOOT MULE Equipment" loading="lazy" width="960" height="540"></a><figcaption data-ja="装備（日本語の画面）" data-en="Equipment (Japanese UI)">装備（日本語の画面）</figcaption></figure>
       </div>
 
       <h2 data-ja="ロゴ・キーアート" data-en="Logos and key art">ロゴ・キーアート</h2>
