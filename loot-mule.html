@@ -94,6 +94,7 @@
   /* 映像 */
   .video { border-radius: 12px; overflow: hidden; background: var(--frame); }
   .video video { width: 100%; height: auto; aspect-ratio: 16 / 9; }
+  html:lang(ja) .only-en, html:lang(en) .only-ja { display: none; }
   .caption { margin-top: 14px; font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; color: var(--muted); }
 
   /* 特徴 */
@@ -208,13 +209,16 @@
     <section id="video" class="section">
       <div class="wrap">
         <div class="rule">
-          <div class="kicker">GAMEPLAY</div>
+          <div class="kicker">TRAILER</div>
           <div class="video">
-            <video controls playsinline preload="none" poster="assets/video/loot-mule-30s-poster.webp" width="1280" height="720">
-              <source src="assets/video/loot-mule-30s.mp4" type="video/mp4">
+            <video class="only-ja" controls playsinline preload="none" poster="assets/shots/loot-mule-02.webp" width="1280" height="720">
+              <source src="assets/press/loot-mule/LOOT-MULE-trailer-ja.mp4" type="video/mp4">
+            </video>
+            <video class="only-en" controls playsinline preload="none" poster="assets/shots/loot-mule-02-en.webp" width="1280" height="720">
+              <source src="assets/press/loot-mule/LOOT-MULE-trailer-en.mp4" type="video/mp4">
             </video>
           </div>
-          <p class="caption" data-ja="体験版の実際のプレイ（30秒・音が出ます）" data-en="Actual demo gameplay (30 sec, with sound)">体験版の実際のプレイ（30秒・音が出ます）</p>
+          <p class="caption" data-ja="トレーラー（49秒・音が出ます）" data-en="Trailer (49 sec, with sound)">トレーラー（49秒・音が出ます）</p>
         </div>
       </div>
     </section>
@@ -259,7 +263,8 @@
           <div class="kicker">SCREENS</div>
           <div class="shots">
             <figure>
-              <img src="assets/shots/loot-mule-01.webp" width="1280" height="720" loading="lazy" decoding="async" alt="探索中の画面。主人公と仲間の犬がコボルトと戦っている。右に能力値と地図、下に記録とスキルの欄。">
+              <img class="only-ja" src="assets/shots/loot-mule-01.webp" width="1280" height="720" loading="lazy" decoding="async" alt="探索中の画面。屋敷の部屋で、主人公と仲間の犬が敵に囲まれて戦っている。左上に階と警戒度、右上に地図、下にHPとスキルの欄。">
+              <img class="only-en" src="assets/shots/loot-mule-01-en.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Exploring the manor: the hero and a dog fighting several enemies. Map at the top right, HP and skills at the bottom.">
               <figcaption>
                 <div class="num">01</div>
                 <h3 data-ja="部屋を回って、拾えるだけ拾う" data-en="Sweep the rooms, grab what you can">部屋を回って、拾えるだけ拾う</h3>
@@ -267,15 +272,17 @@
               </figcaption>
             </figure>
             <figure>
-              <img src="assets/shots/loot-mule-02.webp" width="1280" height="720" loading="lazy" decoding="async" alt="中ボスとの戦闘。古木の巨人と手下に囲まれ、上に「強敵だ。スキルを使おう」の知らせ。">
+              <img class="only-ja" src="assets/shots/loot-mule-02.webp" width="1280" height="720" loading="lazy" decoding="async" alt="地下墓地の画面。骨の散らばる部屋で、主人公と仲間の犬が何体もの敵と戦っている。">
+              <img class="only-en" src="assets/shots/loot-mule-02-en.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Fighting in the Catacombs.">
               <figcaption>
                 <div class="num">02</div>
-                <h3 data-ja="階の奥に待つ主" data-en="Guardians further down">階の奥に待つ主</h3>
-                <p data-ja="屋敷の途中には古木の巨人が待っています。" data-en="An ancient treant waits partway through the mansion.">屋敷の途中には古木の巨人が待っています。</p>
+                <h3 data-ja="深いほど、見返りも危険も大きい" data-en="Deeper floors, bigger risks">深いほど、見返りも危険も大きい</h3>
+                <p data-ja="屋敷、地下墓地、奈落、冥界の門。奥へ行くほど良い物が落ち、敵も強くなります。" data-en="The Old Manor, the Catacombs, the Abyss, Nether Gate. The further in you go, the better the loot and the tougher the enemies.">屋敷、地下墓地、奈落、冥界の門。奥へ行くほど良い物が落ち、敵も強くなります。</p>
               </figcaption>
             </figure>
             <figure>
-              <img src="assets/shots/loot-mule-03.webp" width="1280" height="720" loading="lazy" decoding="async" alt="レベルアップの瞬間。画面の上に、上がった能力とスキルPの知らせ。">
+              <img class="only-ja" src="assets/shots/loot-mule-03.webp" width="1280" height="720" loading="lazy" decoding="async" alt="スキルツリーの窓。火傷・減速・毒・会心・仲間・帰り道・警戒度の7本の枝が並んでいる。">
+              <img class="only-en" src="assets/shots/loot-mule-03-en.webp" width="1280" height="720" loading="lazy" decoding="async" alt="The skill tree and its seven branches.">
               <figcaption>
                 <div class="num">03</div>
                 <h3 data-ja="その探索の中だけで強くなる" data-en="Grow stronger — for this run">その探索の中だけで強くなる</h3>
@@ -283,7 +290,8 @@
               </figcaption>
             </figure>
             <figure>
-              <img src="assets/shots/loot-mule-04.webp" width="1280" height="720" loading="lazy" decoding="async" alt="拠点の出発画面。行き先の「古びた屋敷」の絵と、持ち物・倉庫の一覧。">
+              <img class="only-ja" src="assets/shots/loot-mule-04.webp" width="1280" height="720" loading="lazy" decoding="async" alt="拠点の装備の窓。左に身に着けている装備、右に持っている装備の一覧。">
+              <img class="only-en" src="assets/shots/loot-mule-04-en.webp" width="1280" height="720" loading="lazy" decoding="async" alt="The equipment window in town.">
               <figcaption>
                 <div class="num">04</div>
                 <h3 data-ja="何を持って潜るかを決める" data-en="Decide what to take">何を持って潜るかを決める</h3>
@@ -291,7 +299,8 @@
               </figcaption>
             </figure>
             <figure>
-              <img src="assets/shots/loot-mule-05.webp" width="1280" height="720" loading="lazy" decoding="async" alt="拠点の商会のショップ。回復薬や鍵、食料、装備の値段が並んでいる。">
+              <img class="only-ja" src="assets/shots/loot-mule-05.webp" width="1280" height="720" loading="lazy" decoding="async" alt="拠点の売買の窓。左に自分の品、右に商会の品が並び、下に説明と値段。">
+              <img class="only-en" src="assets/shots/loot-mule-05-en.webp" width="1280" height="720" loading="lazy" decoding="async" alt="The trade window in town.">
               <figcaption>
                 <div class="num">05</div>
                 <h3 data-ja="持ち帰った物で、次に備える" data-en="Turn your haul into the next run">持ち帰った物で、次に備える</h3>
